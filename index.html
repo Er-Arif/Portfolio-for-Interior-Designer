@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atelier Noor | Immersive Interior Design Portfolio</title>
+    <meta
+      name="description"
+      content="An immersive interior designer portfolio with an opening foyer experience, room transitions, and interactive project storytelling."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#home">
+          <span class="brand-mark">AN</span>
+          <span class="brand-copy">
+            <strong>Atelier Noor</strong>
+            <small>Interior Design Studio</small>
+          </span>
+        </a>
+        <nav class="nav">
+          <a href="#storyworld">Storyworld</a>
+          <a href="#projects">Projects</a>
+          <a href="#ritual">Process</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main id="home">
+        <section class="hero">
+          <div class="hero-copy reveal">
+            <p class="eyebrow">Enter The House</p>
+            <h1>An interior portfolio that feels like opening the front door.</h1>
+            <p class="hero-text">
+              This studio experience is designed as a sequence of rooms. You do not just scroll past
+              projects, you arrive, enter, and move through atmosphere, material, light, and calm.
+            </p>
+            <div class="hero-actions">
+              <button class="button button-primary" id="openPortal" type="button">Open The Studio</button>
+              <a class="button button-secondary" href="#storyworld">Walk Through Rooms</a>
+            </div>
+            <ul class="hero-stats">
+              <li><strong>42</strong><span>Spaces completed</span></li>
+              <li><strong>11</strong><span>Years refining mood</span></li>
+              <li><strong>360</strong><span>Views used to guide clients</span></li>
+            </ul>
+          </div>
+
+          <div class="portal-shell reveal" id="portalShell">
+            <div class="portal-note">
+              <span class="note-dot"></span>
+              Interactive foyer experience
+            </div>
+            <div class="portal-stage" id="portalStage" aria-label="Interactive foyer entrance">
+              <div class="portal-light"></div>
+              <div class="webgl-shell">
+                <canvas class="portal-canvas" id="portalCanvas"></canvas>
+                <div class="portal-vignette"></div>
+                <div class="portal-reflection"></div>
+              </div>
+              <div class="portal-ui">
+                <div class="webgl-fallback" id="webglFallback">Loading immersive 3D room...</div>
+                <div class="portal-ui__card">
+                  <p class="card-kicker">Realtime Walkthrough</p>
+                  <h2>Step inside a living room composed like a quiet gallery.</h2>
+                  <p>
+                    The scene now reacts to your movement with live depth, light, and camera motion
+                    so the portfolio feels closer to entering a home than browsing a page.
+                  </p>
+                </div>
+                <div class="portal-ui__metrics">
+                  <span>WebGL mood lighting</span>
+                  <span>Layered material depth</span>
+                  <span>Arrival camera movement</span>
+                </div>
+              </div>
+              <div class="door door-left">
+                <span class="door-panel"></span>
+                <span class="door-handle"></span>
+              </div>
+              <div class="door door-right">
+                <span class="door-panel"></span>
+                <span class="door-handle"></span>
+              </div>
+            </div>
+            <div class="portal-caption">
+              <p>Click to open or move your cursor to shift the view.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="storyworld reveal" id="storyworld">
+          <div class="section-heading">
+            <p class="eyebrow">Storyworld</p>
+            <h2>Each room reveals a different chapter of the designer's point of view.</h2>
+          </div>
+
+          <div class="experience-shell" id="experienceShell" data-room="foyer">
+            <div class="room-selector" role="tablist" aria-label="Interior rooms">
+              <button class="room-chip is-active" data-room-trigger="foyer" type="button" role="tab" aria-selected="true">Foyer</button>
+              <button class="room-chip" data-room-trigger="lounge" type="button" role="tab" aria-selected="false">Lounge</button>
+              <button class="room-chip" data-room-trigger="suite" type="button" role="tab" aria-selected="false">Suite</button>
+              <button class="room-chip" data-room-trigger="atelier" type="button" role="tab" aria-selected="false">Material Lab</button>
+            </div>
+
+            <div class="experience-grid">
+              <div class="room-stage" id="roomStage" aria-live="polite">
+                <div class="room-stage__backdrop"></div>
+                <div class="room-stage__light"></div>
+                <div class="room-stage__window"></div>
+                <div class="room-stage__bench"></div>
+                <div class="room-stage__table"></div>
+                <div class="room-stage__object room-stage__object--tall"></div>
+                <div class="room-stage__object room-stage__object--wide"></div>
+                <div class="room-stage__label">
+                  <span id="roomEyebrow">Arrival Sequence</span>
+                  <strong id="roomTitle">Gallery-like entrance with a sculpted oak console.</strong>
+                </div>
+              </div>
+
+              <div class="room-copy-panel">
+                <div class="room-copy-header">
+                  <p class="eyebrow">Current Room</p>
+                  <h3 id="roomName">Foyer Narrative</h3>
+                </div>
+                <p class="room-description" id="roomDescription">
+                  A quiet threshold that frames the rest of the home. Low lighting, stone flooring,
+                  and a single dramatic joinery piece create a sense of ceremony from the first step.
+                </p>
+
+                <div class="room-detail-grid">
+                  <article>
+                    <span>Lighting</span>
+                    <strong id="roomLighting">Indirect wall wash with bronze sconces</strong>
+                  </article>
+                  <article>
+                    <span>Palette</span>
+                    <strong id="roomPalette">Limestone, oat linen, smoked oak</strong>
+                  </article>
+                  <article>
+                    <span>Feeling</span>
+                    <strong id="roomFeeling">Grounded, ceremonial, warm</strong>
+                  </article>
+                </div>
+
+                <ul class="material-tags" id="materialTags">
+                  <li>Travertine</li>
+                  <li>Oak</li>
+                  <li>Linen</li>
+                </ul>
+
+                <div class="material-board">
+                  <div class="material-chip material-chip--stone">
+                    <span>Stone Slab</span>
+                  </div>
+                  <div class="material-chip material-chip--wood">
+                    <span>Oak Veneer</span>
+                  </div>
+                  <div class="material-chip material-chip--fabric">
+                    <span>Boucle</span>
+                  </div>
+                </div>
+
+                <div class="story-controls">
+                  <div class="story-control-group">
+                    <span class="story-control-label">View Direction</span>
+                    <div class="story-button-row" id="cameraButtons">
+                      <button class="story-option is-active" data-camera="wide" type="button">Wide View</button>
+                      <button class="story-option" data-camera="focus" type="button">Styling Shot</button>
+                      <button class="story-option" data-camera="lounge" type="button">Walk-In</button>
+                    </div>
+                  </div>
+
+                  <div class="story-control-group">
+                    <span class="story-control-label">Material Direction</span>
+                    <div class="story-button-row" id="materialButtons">
+                      <button class="story-option is-active" data-material="stone" type="button">Stone Calm</button>
+                      <button class="story-option" data-material="wood" type="button">Wood Warmth</button>
+                      <button class="story-option" data-material="contrast" type="button">Gallery Contrast</button>
+                    </div>
+                  </div>
+
+                  <div class="story-control-group">
+                    <span class="story-control-label">Accent Palette</span>
+                    <div class="story-swatch-row" id="paletteButtons">
+                      <button class="story-swatch is-active" data-palette="sand" type="button" aria-label="Sand palette"></button>
+                      <button class="story-swatch" data-palette="terracotta" type="button" aria-label="Terracotta palette"></button>
+                      <button class="story-swatch" data-palette="olive" type="button" aria-label="Olive palette"></button>
+                      <button class="story-swatch" data-palette="charcoal" type="button" aria-label="Charcoal palette"></button>
+                    </div>
+                  </div>
+
+                  <div class="story-control-group">
+                    <label class="story-slider-label" for="moodSlider">
+                      <span class="story-control-label">Atmosphere Level</span>
+                      <strong id="moodValue">Soft Morning</strong>
+                    </label>
+                    <input id="moodSlider" class="story-slider" type="range" min="0" max="100" value="28" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="project-grid reveal" id="projects">
+          <div class="section-heading">
+            <p class="eyebrow">Signature Projects</p>
+            <h2>Open each project like a door and step inside the design narrative.</h2>
+          </div>
+
+          <div class="projects">
+            <article
+              class="project-card"
+              data-project="canal"
+              tabindex="0"
+              aria-label="Open Canal House Residence details"
+            >
+              <div class="project-card__image project-one">
+                <div class="project-render project-render--canal">
+                  <span class="render-window"></span>
+                  <span class="render-sofa"></span>
+                  <span class="render-table"></span>
+                  <span class="render-rug"></span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <span>Residential</span>
+                <h3>Canal House Residence</h3>
+                <p>Open-plan family home with curved oak partitions, skylight dining, and tactile neutrals.</p>
+                <strong class="project-link">Open project story</strong>
+              </div>
+            </article>
+
+            <article
+              class="project-card elevated"
+              data-project="maison"
+              tabindex="0"
+              aria-label="Open Maison Form Studio details"
+            >
+              <div class="project-card__image project-two">
+                <div class="project-render project-render--maison">
+                  <span class="render-window"></span>
+                  <span class="render-plinth render-plinth--one"></span>
+                  <span class="render-plinth render-plinth--two"></span>
+                  <span class="render-rug render-rug--square"></span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <span>Retail</span>
+                <h3>Maison Form Studio</h3>
+                <p>A gallery-inspired boutique using monolithic display blocks and layered ambient lighting.</p>
+                <strong class="project-link">Open project story</strong>
+              </div>
+            </article>
+
+            <article
+              class="project-card"
+              data-project="aster"
+              tabindex="0"
+              aria-label="Open Aster Lobby Lounge details"
+            >
+              <div class="project-card__image project-three">
+                <div class="project-render project-render--aster">
+                  <span class="render-window render-window--wide"></span>
+                  <span class="render-island render-island--one"></span>
+                  <span class="render-island render-island--two"></span>
+                  <span class="render-light"></span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <span>Hospitality</span>
+                <h3>Aster Lobby Lounge</h3>
+                <p>Reception concept with ribbed plaster walls, custom seating islands, and stone detailing.</p>
+                <strong class="project-link">Open project story</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="project-lab">
+            <div class="project-lab__visual" id="projectLabVisual">
+              <div class="project-lab__overlay">
+                <span id="projectLabCategory">Residential</span>
+                <strong id="projectLabTitle">Canal House Residence</strong>
+                <p id="projectLabSummary">Calm family living with curved oak thresholds and skylit warmth.</p>
+              </div>
+            </div>
+
+            <div class="project-lab__controls">
+              <div class="project-lab__header">
+                <p class="eyebrow">Interactive Project Studio</p>
+                <h3>Change palette, material, and layout direction live.</h3>
+              </div>
+
+              <div class="story-control-group">
+                <span class="story-control-label">Active Project</span>
+                <div class="story-button-row" id="projectButtons">
+                  <button class="story-option is-active" data-project-select="canal" type="button">Canal</button>
+                  <button class="story-option" data-project-select="maison" type="button">Maison</button>
+                  <button class="story-option" data-project-select="aster" type="button">Aster</button>
+                </div>
+              </div>
+
+              <div class="story-control-group">
+                <span class="story-control-label">Palette Story</span>
+                <div class="story-button-row" id="projectPaletteButtons">
+                  <button class="story-option is-active" data-project-palette="original" type="button">Original</button>
+                  <button class="story-option" data-project-palette="evening" type="button">Evening</button>
+                  <button class="story-option" data-project-palette="editorial" type="button">Editorial</button>
+                </div>
+              </div>
+
+              <div class="story-control-group">
+                <span class="story-control-label">Material Emphasis</span>
+                <div class="story-button-row" id="projectMaterialButtons">
+                  <button class="story-option is-active" data-project-material="signature" type="button">Signature</button>
+                  <button class="story-option" data-project-material="soft" type="button">Soft Touch</button>
+                  <button class="story-option" data-project-material="bold" type="button">Bold Contrast</button>
+                </div>
+              </div>
+
+              <div class="story-control-group">
+                <span class="story-control-label">Layout Mood</span>
+                <div class="story-button-row" id="projectLayoutButtons">
+                  <button class="story-option is-active" data-project-layout="open" type="button">Open Flow</button>
+                  <button class="story-option" data-project-layout="gallery" type="button">Gallery</button>
+                  <button class="story-option" data-project-layout="intimate" type="button">Intimate</button>
+                </div>
+              </div>
+
+              <div class="project-lab__notes">
+                <article>
+                  <span>Material note</span>
+                  <strong id="projectLabMaterial">Travertine, oak, brushed bronze</strong>
+                </article>
+                <article>
+                  <span>Layout note</span>
+                  <strong id="projectLabLayout">Open flow with softened circulation thresholds</strong>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ritual reveal" id="ritual">
+          <div class="section-heading">
+            <p class="eyebrow">Design Ritual</p>
+            <h2>The process unfolds like opening drawers, each layer revealing more precision.</h2>
+          </div>
+
+          <div class="ritual-stack" id="ritualStack">
+            <button class="ritual-card is-open" type="button">
+              <span class="ritual-index">01</span>
+              <div class="ritual-copy">
+                <strong>Spatial Reading</strong>
+                <p>We map circulation, daylight, threshold moments, and where stillness should happen.</p>
+              </div>
+            </button>
+            <button class="ritual-card" type="button">
+              <span class="ritual-index">02</span>
+              <div class="ritual-copy">
+                <strong>Material Choreography</strong>
+                <p>Finishes are chosen as a sequence so the hand, eye, and body move through texture gradually.</p>
+              </div>
+            </button>
+            <button class="ritual-card" type="button">
+              <span class="ritual-index">03</span>
+              <div class="ritual-copy">
+                <strong>3D Walkthroughs</strong>
+                <p>Clients review cinematic spatial views before fabrication, lighting installation, and styling.</p>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <section class="contact reveal" id="contact">
+          <div class="contact-card">
+            <div>
+              <p class="eyebrow">Start A Project</p>
+              <h2>Homes, boutiques, and hospitality interiors shaped with tactile calm.</h2>
+              <p>
+                If you want a portfolio that already feels like your future space, the project has
+                started in the right atmosphere.
+              </p>
+            </div>
+            <a class="button button-primary" href="mailto:hello@ateliernoor.com">hello@ateliernoor.com</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="project-overlay" id="projectOverlay" aria-hidden="true">
+      <div class="project-overlay__backdrop" data-close-overlay></div>
+      <div class="project-overlay__panel" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+        <button class="overlay-close" id="overlayClose" type="button" aria-label="Close project details">
+          Close
+        </button>
+        <div class="overlay-visual" id="overlayVisual"></div>
+        <div class="overlay-copy">
+          <p class="eyebrow" id="overlayCategory">Residential</p>
+          <h2 id="overlayTitle">Canal House Residence</h2>
+          <p id="overlayDescription">
+            Narrative and project details appear here when a visitor opens a project card.
+          </p>
+          <div class="overlay-meta">
+            <article>
+              <span>Signature move</span>
+              <strong id="overlaySignature">Curved oak threshold wall</strong>
+            </article>
+            <article>
+              <span>Material mix</span>
+              <strong id="overlayMaterials">Travertine, oak, brushed bronze</strong>
+            </article>
+            <article>
+              <span>Atmosphere</span>
+              <strong id="overlayAtmosphere">Soft luxury with daylight control</strong>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.bundle.js"></script>
+  </body>
+</html>
